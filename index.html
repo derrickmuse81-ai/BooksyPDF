@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BooksyPDF</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f4;
+      text-align: center;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px;
+      font-size: 20px;
+      position: relative;
+    }
+    .menu-btn {
+      position: absolute;
+      left: 15px;
+      top: 15px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    /* Slide-in Menu */
+    .menu {
+      position: fixed;
+      top: 0;
+      left: -250px;
+      width: 250px;
+      height: 100%;
+      background: #2c3e50;
+      color: white;
+      padding: 20px;
+      transition: left 0.3s ease;
+    }
+    .menu.open {
+      left: 0;
+    }
+    .menu a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      margin: 15px 0;
+    }
+    .btn {
+      display: inline-block;
+      margin: 20px;
+      padding: 12px 20px;
+      background: #27ae60;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: #219150;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="menu-btn" onclick="toggleMenu()">☰</span>
+    Welcome To MyPDF Site
+  </header>
+
+  <div class="menu" id="menu">
+    <h3>Menu</h3>
+    <a href="index.html">Home</a>
+    <a href="revision.html">Revision Papers</a>
+    <a href="books.html">Books PDF</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <main>
+    <a href="revision.html" class="btn">Revision Papers</a>
+    <a href="books.html" class="btn">Books PDF</a>
+    <a href="contact.html" class="btn">Contact</a>
+  </main>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("menu").classList.toggle("open");
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Revision Papers</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+    h1 { text-align: center; }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 20px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .pdf-item {
+      background: #fff;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 5px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeIn 0.8s forwards;
+    }
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 15px;
+      background: #27ae60;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: #219150;
+    }
+  </style>
+</head>
+<body>
+  <h1>Revision Papers</h1>
+  <input type="text" id="search" placeholder="Search papers...">
+
+  <div class="pdf-item">
+    <p>KCSE 2010 Mathematics Paper 1</p>
+    <a href="PUT-YOUR-DRIVE-LINK-HERE" class="btn" target="_blank">Download</a>
+  </div>
+
+  <div class="pdf-item">
+    <p>KCSE 2010 English Paper 2</p>
+    <a href="PUT-YOUR-DRIVE-LINK-HERE" class="btn" target="_blank">Download</a>
+  </div>
+
+  <script>
+    const search = document.getElementById("search");
+    search.addEventListener("keyup", function() {
+      let filter = search.value.toLowerCase();
+      let items = document.getElementsByClassName("pdf-item");
+      for (let i = 0; i < items.length; i++) {
+        let text = items[i].innerText.toLowerCase();
+        items[i].style.display = text.includes(filter) ? "" : "none";
+      }
+    });
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Books PDF</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f9f9f9; }
+    h1 { text-align: center; }
+    .pdf-item {
+      background: #fff;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 5px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeIn 0.8s forwards;
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Books PDF</h1>
+  <p>Coming soon! You can add your book PDF links here later.</p>
+</body>
+</html>
+
+
